@@ -172,7 +172,7 @@
 
   <script>
     const PAGINA_ACTUAL = 1;
-    const WA_PHONE = '5215512345678';
+    const WA_PHONE = '17474768485';
     const LD_WA_PHONE = '5215512345678'; // Tu WhatsApp de LD Studio para cotizaciones
     const IG_USER = 'tu_usuario';
     const UNIT_PRICE = 70;
@@ -210,7 +210,7 @@
 
     const ldFooterWa = document.getElementById('ldFooterWa');
     if (ldFooterWa) {
-      ldFooterWa.href = `https://wa.me/${LD_WA_PHONE}?text=${encodeURIComponent('Hola LD Studio, vi el catálogo y quiero cotizar una página web.')}`;
+      ldFooterWa.href = `https://wa.me/${6361141044}?text=${encodeURIComponent('Hola LD Studio, vi el catálogo y quiero cotizar una página web.')}`;
     }
 
     const grid = document.getElementById('grid');
@@ -280,7 +280,7 @@
       return ['Hola, quiero pedir:', ...cart.map(x => `- ${x.name} (x${x.qty})`), `Total piezas: ${t.totalQty}`, `Desglose: ${t.breakdown.join(' + ')}`, `Envío: $${t.shipping.toLocaleString()}`, `Total estimado: $${t.total.toLocaleString()}`].join('\n');
     }
     document.getElementById('cartWa').onclick = () => { if (cart.length) window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(cartText())}`, '_blank', 'noopener'); };
-    document.getElementById('cartIg').href = `https://instagram.com/${IG_USER}`;
+    document.getElementById('cartIg').href = `https://instagram.com/${sanchez_revv}`;
     document.getElementById('cartCopy').onclick = () => { if (cart.length) { navigator.clipboard?.writeText(cartText()); alert('Pedido copiado'); } };
     document.getElementById('cartClear').onclick = () => { cart = []; saveCart(); renderCart(); };
     renderCart();
