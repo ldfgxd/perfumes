@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo 4 | Perfumería &amp; Esencia</title>
+  <style>
+    :root { --bg:#0f0f11; --surface:#18181c; --surface-2:#222228; --border:#2e2e36; --text:#f5f5f5; --muted:#a1a1aa; --gold:#d4af37; --gold-soft:rgba(212,175,55,0.14); --wa:#16a34a; --radius:16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(15,15,17,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--gold); }
+    .cart-btn { background: var(--gold); color: #111; border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: .88rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .hero-wrap { max-width: 1200px; margin: 14px auto 0; padding: 0 16px; }
+    .hero-brand { padding: 22px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .hero-logo { width: min(220px, 62vw); height: auto; max-height: 150px; object-fit: contain; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); padding: 8px; }
+    .hero-title { margin: 0; font-family: Georgia, serif; font-size: clamp(1.6rem, 6vw, 2.5rem); font-weight: 700; letter-spacing: .03em; line-height: 1.1; }
+    .hero-title span { color: var(--gold); }
+    .hero-sub { margin: 0; font-size: .9rem; color: var(--muted); }
+    .wholesale-wrap { max-width: 1200px; margin: 14px auto 0; padding: 0 16px; }
+    .wholesale-banner { padding: 12px 16px; background: var(--surface); border: 1px solid var(--gold); border-radius: 14px; text-align: center; font-size: .92rem; }
+    .wholesale-banner strong { color: var(--gold); }
+    .pagination-bar { max-width: 1200px; margin: 0 auto; padding: 14px 16px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .pagination-bar::-webkit-scrollbar { display: none; }
+    .page-link { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .page-link:hover { border-color: var(--gold); color: var(--text); }
+    .page-link.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .catalog-page { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+    .page-title { margin: 0 0 16px; font-size: .88rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+    .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .product-image { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #fff; }
+    .product-info { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .product-name { margin: 0; font-size: 1rem; font-weight: 700; }
+    .product-price { margin: 2px 0 0; font-size: .82rem; color: var(--gold); font-weight: 700; }
+    .product-notes { margin: 0; font-size: .75rem; color: var(--muted); text-transform: capitalize; }
+    .product-footer { margin-top: auto; padding: 10px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: var(--gold); font-weight: 600; }
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 28px; }
+    .ld-footer { max-width: 1200px; margin: 36px auto 24px; padding: 0 16px; }
+    .ld-footer-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .ld-footer-title { margin: 0 0 4px; font-family: Georgia, serif; font-size: 1rem; font-weight: 700; }
+    .ld-footer-title span { color: var(--gold); }
+    .ld-footer-sub { margin: 0; font-size: .86rem; color: var(--muted); }
+    .ld-footer-wa { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 12px; background: var(--wa); color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { position: relative; width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 680px) { .modal-box { grid-template-columns: 1fr 1fr; } }
+    .modal-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: rgba(15,15,17,.85); color: #fff; font-size: 20px; cursor: pointer; }
+    .modal-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #fff; }
+    .modal-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .modal-body h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .modal-body p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .modal-price { margin-top: 8px; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 0; font-weight: 700; font-size: .9rem; text-decoration: none; cursor: pointer; color: #fff; }
+    .btn-cart { background: var(--gold); color: #111; }
+    .btn-wa { background: var(--wa); }
+    .btn-ig { background: linear-gradient(45deg, #9333ea, #ec4899, #f97316); }
+    .btn-copy { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .cart-overlay { position: fixed; inset: 0; z-index: 70; display: none; background: rgba(0,0,0,.6); }
+    .cart-overlay.open { display: block; }
+    .cart-drawer { position: fixed; top: 0; right: 0; z-index: 80; width: 100%; max-width: 390px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .cart-list { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { display: flex; gap: 12px; align-items: center; background: var(--surface-2); border: 1px solid var(--border); padding: 10px; border-radius: 12px; }
+    .cart-item img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #fff; }
+    .cart-qty { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .cart-qty button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: #fff; cursor: pointer; }
+    .cart-foot { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .cart-summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .85rem; display: flex; flex-direction: column; gap: 4px; }
+    .cart-summary-row { display: flex; justify-content: space-between; gap: 8px; }
+    .cart-tier-tag { color: var(--gold); font-weight: 700; text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="catalogo-1.html" class="brand">Edwin <span>Sanchez</span></a>
+      <button id="openCart" class="cart-btn">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="hero-brand">
+      <img src="img/logo.webp" alt="Perfumería y Esencia" class="hero-logo" />
+      <h1 class="hero-title">Perfumería <span>&amp;</span> Esencia</h1>
+      <p class="hero-sub">Catálogo oficial &bull; Pedidos por WhatsApp e Instagram</p>
+    </div>
+  </section>
+
+  <section class="wholesale-wrap" aria-label="Precio y envío">
+    <div class="wholesale-banner"><strong>Precio por unidad: $70 + $13 de envío</strong></div>
+  </section>
+
+  <nav class="pagination-bar" id="topPagination"></nav>
+
+  <main class="catalog-page">
+    <p id="pageTitle" class="page-title"></p>
+    <div id="grid" class="product-grid"></div>
+    <div id="bottomNav" class="bottom-nav"></div>
+  </main>
+
+  <footer class="ld-footer">
+    <div class="ld-footer-box">
+      <div>
+        <p class="ld-footer-title">LD <span>Studio</span></p>
+        <p class="ld-footer-sub">¿Te gustó la página o el catálogo? Cotiza tu sitio web o tienda por WhatsApp.</p>
+      </div>
+      <a id="ldFooterWa" class="ld-footer-wa" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <div>
+          <h2 id="modalName"></h2>
+          <p id="modalNotes"></p>
+          <div class="modal-price">$70 c/u + $13 envío por pedido</div>
+        </div>
+        <div class="modal-actions">
+          <button id="modalAddCart" class="btn btn-cart">Agregar al carrito</button>
+          <a id="modalWa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+          <a id="modalIg" class="btn btn-ig" href="#" target="_blank" rel="noopener">Comprar por Instagram</a>
+          <button id="modalCopy" class="btn btn-copy">Copiar mensaje para Instagram</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-head"><strong>Tu carrito</strong><button id="closeCart" class="btn-copy" style="padding:6px 12px;border-radius:8px;cursor:pointer;">Cerrar</button></div>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-foot">
+      <div id="cartSummary" class="cart-summary"></div>
+      <button id="cartWa" class="btn btn-wa">Pedir por WhatsApp</button>
+      <a id="cartIg" class="btn btn-ig" href="#" target="_blank" rel="noopener">Ir a Instagram</a>
+      <button id="cartCopy" class="btn btn-copy">Copiar pedido</button>
+      <button id="cartClear" style="background:none;border:0;color:#a1a1aa;font-size:12px;cursor:pointer;padding:6px;">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <script>
+    const PAGINA_ACTUAL = 4;
+    const WA_PHONE = '5215512345678';
+    const LD_WA_PHONE = '5215512345678';
+    const IG_USER = 'tu_usuario';
+    const UNIT_PRICE = 70;
+    const ORDER_SHIPPING = 13;
+    const PACKS = [ { qty: 100, price: 2999, label: 'Paquete 100 pz' }, { qty: 50, price: 1700, label: 'Paquete 50 pz' }, { qty: 25, price: 950, label: 'Paquete 25 pz' }, { qty: 10, price: 499, label: 'Paquete 10 pz' } ];
+    const PAGINAS = {
+      1: ['A1','A2','A3','A4','A5','A7','A8','A9','A10','A11','A12','A13','A14','A15','A17','A18','A19'].map(c => ({ id: c, name: c, img: `img/perfu${c.slice(1)}.webp` })),
+      2: ['A21','A22','A23','A24','A28','A29','A30','A31','A32','A34','A35','A38','A41','A43','A45','A47','A48'].map(c => ({ id: c, name: c, img: `img/perfu${c.slice(1)}.webp` })),
+      3: ['A50','A51','A52','A59','A65','A66','A67','A70','A71','A72','A74','A76','A78','A79','A84','A85','A92'].map(c => ({ id: c, name: c, img: `img/perfu${c.slice(1)}.webp` })),
+      4: ['A94','A96','A97','A98','A102','A103','A104','A106','A109','A110','A115','A117','A119','A120','A123','A124','A125'].map(c => ({ id: c, name: c, img: `img/perfu${c.slice(1)}.webp` })),
+      5: [ ...['A127','A128','A133','A137','A138','A139','A143','A144','A150','A151','A158','A160','A169','A180','A204','A251','A254'].map(c => ({ id: c, name: c, img: `img/perfu${c.slice(1)}.webp` })), { id: 'delina', name: 'Delina', img: 'img/delina.webp' }, { id: 'delina-exclusif', name: 'Delina Exclusif', img: 'img/delina-exclusif.webp' }, { id: 'miss-dior', name: 'Miss Dior', img: 'img/miss-dior.webp' }, { id: 'libre', name: 'Libre', img: 'img/libre.webp' }, { id: 'miracle', name: 'Miracle', img: 'img/miracle.webp' }, { id: 'sakura', name: 'Sakura', img: 'img/sakura.webp' }, { id: 'boss', name: 'Boss', img: 'img/boss.webp' } ]
+    };
+    const ITEMS = PAGINAS[PAGINA_ACTUAL];
+    const topPagination = document.getElementById('topPagination');
+    for (let p = 1; p <= 5; p++) topPagination.insertAdjacentHTML('beforeend', `<a class="page-link ${p === PAGINA_ACTUAL ? 'active' : ''}" href="catalogo-${p}.html">Página ${p}</a>`);
+    document.getElementById('pageTitle').textContent = `Página ${PAGINA_ACTUAL} • ${ITEMS[0].name} al ${ITEMS[ITEMS.length - 1].name}`;
+    document.getElementById('bottomNav').innerHTML = `<a class="page-link" href="catalogo-3.html">&larr; Anterior</a><a class="page-link" href="catalogo-5.html">Siguiente &rarr;</a>`;
+    const ldFooterWa = document.getElementById('ldFooterWa'); if (ldFooterWa) ldFooterWa.href = `https://wa.me/${LD_WA_PHONE}?text=${encodeURIComponent('Hola LD Studio, vi el catálogo y quiero cotizar una página web.')}`;
+    const grid = document.getElementById('grid');
+    ITEMS.forEach((item) => grid.insertAdjacentHTML('beforeend', `<div class="product-card" data-id="${item.id}"><img src="${item.img}" alt="${item.name}" class="product-image" loading="lazy" /><div class="product-info"><h3 class="product-name">${item.name}</h3><p class="product-price">$${UNIT_PRICE} + $${ORDER_SHIPPING} envío</p><p class="product-notes">perfume.</p></div><div class="product-footer"><span>Ver detalles</span><span>&rarr;</span></div></div>`));
+    const modal = document.getElementById('modal'), modalImg = document.getElementById('modalImg'), modalName = document.getElementById('modalName'), modalNotes = document.getElementById('modalNotes'), modalWa = document.getElementById('modalWa'), modalIg = document.getElementById('modalIg');
+    const cartDrawer = document.getElementById('cartDrawer'), cartOverlay = document.getElementById('cartOverlay'), cartList = document.getElementById('cartList'), cartCount = document.getElementById('cartCount'), cartSummary = document.getElementById('cartSummary');
+    let currentProduct = null, cart = JSON.parse(localStorage.getItem('perfumes_cart') || '[]');
+    grid.addEventListener('click', (e) => { const card = e.target.closest('.product-card'); if (!card) return; currentProduct = { id: card.dataset.id, name: card.querySelector('.product-name').textContent.trim(), notes: card.querySelector('.product-notes').textContent.trim(), img: card.querySelector('.product-image').getAttribute('src') }; modalImg.src = currentProduct.img; modalImg.alt = currentProduct.name; modalName.textContent = currentProduct.name; modalNotes.textContent = currentProduct.notes; modalWa.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(`Hola, me interesa ${currentProduct.name} ($${UNIT_PRICE} + $${ORDER_SHIPPING} envío por pedido)`)}`; modalIg.href = `https://instagram.com/${IG_USER}`; modal.classList.add('open'); });
+    const closeCart = () => { cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); };
+    document.getElementById('closeModal').onclick = () => modal.classList.remove('open'); modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { modal.classList.remove('open'); closeCart(); } });
+    document.getElementById('modalCopy').onclick = () => { if (currentProduct) { navigator.clipboard?.writeText(`Hola, me interesa ${currentProduct.name}`); alert('Mensaje copiado para Instagram'); } };
+    const saveCart = () => localStorage.setItem('perfumes_cart', JSON.stringify(cart));
+    function calcCartTotals(items) { const totalQty = items.reduce((s, x) => s + x.qty, 0); if (!totalQty) return { totalQty: 0, subtotal: 0, shipping: 0, total: 0, mode: 'Vacío', breakdown: [] }; let rem = totalQty, subtotal = 0, breakdown = []; for (const p of PACKS) { const count = Math.floor(rem / p.qty); if (count > 0) { subtotal += count * p.price; rem -= count * p.qty; breakdown.push(`${count}x ${p.label} ($${(count * p.price).toLocaleString()})`); } } if (rem > 0) { const unitSub = rem * UNIT_PRICE; subtotal += unitSub; breakdown.push(`${rem}x Menudeo $${UNIT_PRICE} ($${unitSub.toLocaleString()})`); } const shipping = ORDER_SHIPPING; const mode = breakdown.length === 1 && totalQty >= 10 ? breakdown[0].split(' (')[0] : 'Mixto / Menudeo'; return { totalQty, subtotal, shipping, total: subtotal + shipping, mode, breakdown }; }
+    function renderCart() { const t = calcCartTotals(cart); cartCount.textContent = t.totalQty; cartList.innerHTML = cart.length ? cart.map((x, idx) => `<div class="cart-item"><img src="${x.img}" alt="${x.name}" /><div style="flex:1;min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${x.name}</strong><small style="color:var(--muted);">$${UNIT_PRICE} c/u</small><div class="cart-qty"><button onclick="updateQty(${idx},-1)">-</button><span>${x.qty}</span><button onclick="updateQty(${idx},1)">+</button></div></div><button onclick="removeItem(${idx})" style="background:none;border:0;color:#ef4444;cursor:pointer;font-size:12px;">Quitar</button></div>`).join('') : '<p style="color:#a1a1aa;text-align:center;margin-top:40px;">Tu carrito está vacío.</p>'; cartSummary.innerHTML = `<div class="cart-summary-row"><span>Piezas:</span><strong>${t.totalQty}</strong></div><div class="cart-summary-row"><span>Tarifa:</span><span class="cart-tier-tag">${t.mode}</span></div><div class="cart-summary-row"><span>Subtotal perfumes:</span><strong>$${t.subtotal.toLocaleString()}</strong></div><div class="cart-summary-row"><span>Envío (1x):</span><strong>$${t.shipping.toLocaleString()}</strong></div><div class="cart-summary-row" style="border-top:1px solid var(--border);padding-top:6px;margin-top:2px;"><span>Total estimado:</span><strong style="color:var(--gold);">$${t.total.toLocaleString()}</strong></div>`; }
+    window.updateQty = (idx, d) => { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCart(); renderCart(); }; window.removeItem = (idx) => { cart.splice(idx, 1); saveCart(); renderCart(); };
+    document.getElementById('openCart').onclick = () => { cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); }; document.getElementById('closeCart').onclick = closeCart; cartOverlay.onclick = closeCart;
+    document.getElementById('modalAddCart').onclick = () => { if (!currentProduct) return; const f = cart.find(x => x.id === currentProduct.id); if (f) f.qty += 1; else cart.push({ ...currentProduct, qty: 1 }); saveCart(); renderCart(); modal.classList.remove('open'); cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); };
+    function cartText() { const t = calcCartTotals(cart); return ['Hola, quiero pedir:', ...cart.map(x => `- ${x.name} (x${x.qty})`), `Total piezas: ${t.totalQty}`, `Desglose: ${t.breakdown.join(' + ')}`, `Envío: $${t.shipping.toLocaleString()}`, `Total estimado: $${t.total.toLocaleString()}`].join('\n'); }
+    document.getElementById('cartWa').onclick = () => { if (cart.length) window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(cartText())}`, '_blank', 'noopener'); };
+    document.getElementById('cartIg').href = `https://instagram.com/${IG_USER}`; document.getElementById('cartCopy').onclick = () => { if (cart.length) { navigator.clipboard?.writeText(cartText()); alert('Pedido copiado'); } };
+    document.getElementById('cartClear').onclick = () => { cart = []; saveCart(); renderCart(); }; renderCart();
+  </script>
+</body>
+</html>
